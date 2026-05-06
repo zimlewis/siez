@@ -429,7 +429,7 @@ pub const Response = struct {
             try allocator.dupe(u8, "12")
         );
 
-        const body = "foobar/1.2.3";
+        const body = try allocator.dupe(u8, "foobar/1.2.3");
 
         return .{
             .allocator = allocator,
